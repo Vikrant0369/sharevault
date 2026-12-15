@@ -1,6 +1,6 @@
 # ShareVault
 
-**ShareVault** is a browser-based **Peer-to-Peer (P2P) file-sharing Web Application** hosted on **Netlify**. It enables users to transfer files directly between devices—such as a smartphone and a laptop, or between two people located far apart—using a **6-letter code** or a **QR code**, without uploading or storing actual file data on a central server or cloud database.
+**ShareVault** is a browser-based **Peer-to-Peer (P2P) file-sharing Web Application** hosted live via **GitHub Pages** at `https://vikrant0369.github.io/sharevault/`. It enables users to transfer files directly between devices—such as a smartphone and a laptop, or between two people located far apart—using a **6-letter code** or a **QR code**, without uploading or storing actual file data on a central server or cloud database.
 
 ---
 
@@ -15,7 +15,7 @@
 7. [Step-by-Step Lifecycle (One-to-One Walkthrough)](#step-by-step-lifecycle-one-to-one-walkthrough)
 8. [Planned Future Upgrades](#planned-future-upgrades)
 9. [Screenshots & Visual Documentation](#screenshots--visual-documentation)
-10. [Running Locally & Deploying on Netlify](#running-locally--deploying-on-netlify)
+10. [Running Locally & Hosting on GitHub Pages](#running-locally--hosting-on-github-pages)
 11. [Project Scope, AI Assistance & Practical Ownership](#project-scope-ai-assistance--practical-ownership)
 
 ---
@@ -27,6 +27,7 @@ While general file-sharing ideas exist on the web, everyday file transfer still 
 - **Phone-to-Laptop Transfer Hassle:** Moving files between a phone and a laptop often requires cables, driver/connection setup, or jumping through extra apps.
 - **Requesting Files From Someone Far Away:** When someone is located far away and needs to send a document, media file, or project file, chat platforms like WhatsApp or other intermediaries can feel inconvenient, restricted, or prone to unwanted compression/quality loss depending on how files are sent.
 - **Unwanted Third-Party Server Storage:** Uploading personal files or important documents to an intermediate server means trusting external storage and waiting through separate upload and download stages.
+- **Accidental Page Reloads & Manual Multi-File Downloads:** Refreshing a browser tab during transfer can interrupt an active session, and downloading multiple files one by one takes extra clicks.
 - **Complex Interfaces for Beginners:** Many technical tools look intimidating to someone using them for the first time.
 
 **ShareVault** was created out of these practical problems to offer a **simple, beginner-friendly, direct browser-to-browser transfer flow** where files move in chunks directly between peers without server-side file storage, preserving quality and keeping the interface easy to use.
@@ -40,7 +41,7 @@ While general file-sharing ideas exist on the web, everyday file transfer still 
 - **Lossless Transfer (No Quality Compromise):** JavaScript slices files into `ArrayBuffer` chunks for transfer over the WebRTC data channel and reassembles those exact chunks into a `Blob` on the receiver side for browser download—avoiding quality loss or re-encoding.
 - **Direct & Reliable Data Movement:** Transfers move straight between connected browsers via chunks with buffer/flow control (`bufferedAmount` / `bufferSize`) and manual GB limits, helping data move cleanly without server-side file retention.
 - **Beginner-Friendly Interface:** Designed with clear screens, straightforward actions, and **Light**, **Dark**, and **Night** themes so even a first-time or beginner user can navigate it easily.
-- **No Native App Installation Needed:** Runs directly in a web browser on supported devices and is hosted on **Netlify**.
+- **No Native App Installation Needed:** Runs directly in a web browser on supported devices and is hosted free on **GitHub Pages** (`https://vikrant0369.github.io/sharevault/`).
 
 ---
 
@@ -54,14 +55,14 @@ While general file-sharing ideas exist on the web, everyday file transfer still 
 
 ## Tech Stack & Exact Role of Every Technology
 
-- **HTML:** Structures the web pages/views (Home, Send, Receive, History), buttons, inputs (GB limit, code, PIN/expiry), progress bars, and QR containers.
-- **CSS:** Handles page layout, responsive styling, custom theme variables (`Light`, `Dark`, `Night`), and visual/SVG animations.
-- **JavaScript:** Manages app logic, theme persistence, manual GB limit checks, session expiry/PIN/one-time options, `ArrayBuffer` chunk slicing, flow control, `Blob` reconstruction, `<a download>` triggers, `%` progress updates, and History tracking.
+- **HTML:** Structures the web pages/views (Home, Send, Receive, History), buttons, inputs (GB limit, code, PIN/expiry), progress indicators, and QR containers.
+- **CSS:** Handles page layout, responsive styling, custom theme variables (`Light`, `Dark`, `Night`), pull-to-refresh guard (`overscroll-behavior-y: contain`), and visual/SVG animations.
+- **JavaScript:** Manages app logic, theme persistence, manual GB limit checks, session expiry/PIN/one-time options, `ArrayBuffer` chunk slicing, flow control, `Blob` reconstruction, `<a download>` triggers, **Total File Count** & **Download All**, **Circular Progress Ring** updates, **Completed** states, `beforeunload` reload protection, and History tracking.
 - **PeerJS (WebRTC DataChannel):** Enables direct peer-to-peer browser-to-browser data channels and peer connections.
 - **QRCode.js:** Generates a QR code on the sender side for fast device pairing.
 - **html5-qrcode:** Scans QR codes via camera on the receiver side to connect quickly.
 - **Browser `localStorage`:** Persists user theme preference (`Light`, `Dark`, `Night`) and transfer History metadata (not file payloads).
-- **Netlify:** Hosts the static web application and serves it over a live URL.
+- **GitHub Pages:** Hosts the static web application from the repository over HTTPS at `https://vikrant0369.github.io/sharevault/`.
 
 ---
 
@@ -71,9 +72,11 @@ While general file-sharing ideas exist on the web, everyday file transfer still 
 - **6-Letter Code & QR Code Pairing:** Connect by typing a 6-letter code or scanning the QR code with a camera.
 - **Manual GB Size Limit:** Set a manual GB limit before transfer so oversized files do not overload memory or stall a session.
 - **Session Expiry / Timer & Optional Controls:** Configure session expiry/timer so sessions expire after a set duration, along with optional controls such as PIN or one-time behavior where enabled.
+- **Total File Count & Single-Click "Download All":** Displays total file count and size on the receiver screen with a **Download All** button to download files cleanly.
+- **Circular Progress Ring (`Indigo–Cyan`), `%` & `Completed` State:** Shows a download icon (`↓`), animates a circular SVG progress ring with percentage during transfer, and switches to a **Completed** badge when done.
+- **Reload & Pull-to-Refresh Protection:** Warns via `beforeunload` when attempting to reload during an active transfer and uses `overscroll-behavior-y: contain` to help prevent accidental mobile pull-to-refresh reloads.
 - **Three Theme Modes (`Light`, `Dark`, `Night`):** Switch themes anytime and keep the choice saved in `localStorage`.
 - **History Tracking:** Review and clear sent and received transfer records (metadata saved in `localStorage`).
-- **Live Progress Feedback:** Track live `%` transfer progress and completion status.
 
 ---
 
@@ -81,23 +84,23 @@ While general file-sharing ideas exist on the web, everyday file transfer still 
 
 ```mermaid
 flowchart TD
-    A["Open ShareVault on Netlify"] --> B["Load UI & Theme from localStorage"]
+    A["Open ShareVault on GitHub Pages"] --> B["Load UI and Theme from localStorage"]
     B --> C{"Send or Receive?"}
 
-    C -->|"Send"| D["Select file & set GB limit / timer / PIN"]
+    C -->|"Send"| D["Select files and set GB limit / timer / PIN"]
     D --> E{"Within GB limit?"}
-    E -->|"No"| F["Block & show limit alert"]
-    E -->|"Yes"| G["Generate 6-letter code (PeerJS) & QR (QRCode.js)"]
+    E -->|"No"| F["Block and show limit alert"]
+    E -->|"Yes"| G["Generate 6-letter code via PeerJS and QR via QRCode.js"]
     G --> H["Wait for receiver before expiry"]
 
-    C -->|"Receive"| I["Enter code or scan QR (html5-qrcode)"]
+    C -->|"Receive"| I["Enter code or scan QR via html5-qrcode"]
     I --> J["Connect via PeerJS"]
 
     H --> K["Direct WebRTC DataChannel (No server file storage)"]
     J --> K
-    K --> L["JS slices file into ArrayBuffer chunks & checks buffer"]
-    L --> M["Send chunks & update live % progress"]
+    K --> L["JavaScript slices file into ArrayBuffer chunks and checks buffer"]
+    L --> M["Send chunks and update circular ring % and progress"]
     M --> N{"More chunks left?"}
     N -->|"Yes"| L
-    N -->|"No"| O["Receiver JS builds Blob & triggers browser download"]
+    N -->|"No"| O["Receiver JavaScript rebuilds Blob, triggers download and marks Completed"]
     O --> P["Save metadata (name, size, time) to localStorage History"]
