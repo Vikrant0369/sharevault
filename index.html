@@ -6,59 +6,71 @@
 <title>ShareVault – Direct File Share Across Phone & Laptop</title>
 <meta name="description" content="Send files directly between phone and laptop using a 6-letter code or QR.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27><text y=%27.9em%27 font-size=%2790%27>🔐</text></svg>">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4f6fc;--card:#ffffff;--ink:#14172b;--mut:#5d6485;--line:#e2e7f5;
   --a:#5b4bff;--b:#00b89c;--warn:#f59e0b;--err:#ef4444;--r:18px;
-  --glow1:rgba(91,75,255,.14);--glow2:rgba(0,184,156,.14)
+  --glow1:rgba(91,75,255,.16);--glow2:rgba(0,184,156,.16);--glass:rgba(255,255,255,.72)
 }
 :root[data-theme="dark"]{
   --bg:#0d0f1c;--card:#161a2e;--ink:#eef0ff;--mut:#9aa0c4;--line:#262b49;
-  --glow1:rgba(122,99,255,.18);--glow2:rgba(0,194,168,.14)
+  --glow1:rgba(122,99,255,.22);--glow2:rgba(0,194,168,.16);--glass:rgba(22,26,46,.72)
 }
 :root[data-theme="night"]{
   --bg:#16110c;--card:#211912;--ink:#fff1de;--mut:#c7ae8e;--line:#3a2c1e;
   --a:#f97316;--b:#fbbf24;--warn:#f59e0b;--err:#f87171;
-  --glow1:rgba(249,115,22,.16);--glow2:rgba(251,191,36,.12)
+  --glow1:rgba(249,115,22,.18);--glow2:rgba(251,191,36,.14);--glass:rgba(33,25,18,.75)
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme]){
     --bg:#0d0f1c;--card:#161a2e;--ink:#eef0ff;--mut:#9aa0c4;--line:#262b49;
-    --glow1:rgba(122,99,255,.18);--glow2:rgba(0,194,168,.14)
+    --glow1:rgba(122,99,255,.22);--glow2:rgba(0,194,168,.16);--glass:rgba(22,26,46,.72)
   }
 }
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
+html,body{overscroll-behavior-y:contain}
 body{
   font:16px/1.55 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;
   background-image:
-    radial-gradient(circle at 12% 10%,var(--glow1),transparent 42%),
-    radial-gradient(circle at 88% 18%,var(--glow2),transparent 40%);
+    radial-gradient(circle at 12% 10%,var(--glow1),transparent 44%),
+    radial-gradient(circle at 88% 18%,var(--glow2),transparent 42%),
+    radial-gradient(circle at 50% 95%,var(--glow1),transparent 48%);
   transition:background-color .25s,color .25s
 }
 h1,h2,h3,.logo{font-family:Sora,system-ui,sans-serif}
-header{display:flex;align-items:center;gap:10px;padding:14px 20px;max-width:980px;margin:auto;flex-wrap:wrap}
-.logo{font-weight:800;font-size:1.3rem;margin-right:auto;display:flex;align-items:center;gap:8px}
+header{
+  position:sticky;top:0;z-index:20;backdrop-filter:blur(12px);background:var(--glass);
+  border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;
+  padding:12px 20px;max-width:980px;margin:10px auto 0;border-radius:99px;flex-wrap:wrap
+}
+@media(max-width:640px){header{border-radius:20px}}
+.logo{font-weight:800;font-size:1.25rem;margin-right:auto;display:flex;align-items:center;gap:8px}
 .logo b{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 nav{display:flex;gap:4px;flex-wrap:wrap}
-nav button,.theme-btn{background:none;border:1px solid transparent;color:var(--mut);padding:8px 13px;border-radius:99px;font:inherit;font-size:.92rem;cursor:pointer}
-nav button.on,.theme-btn.on{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:600}
+nav button,.theme-btn{background:none;border:1px solid transparent;color:var(--mut);padding:7px 12px;border-radius:99px;font:inherit;font-size:.9rem;cursor:pointer;transition:.15s}
+nav button:hover,.theme-btn:hover{color:var(--ink)}
+nav button.on,.theme-btn.on{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.05)}
 .theme-group{display:flex;gap:3px;background:var(--bg);border:1px solid var(--line);padding:3px;border-radius:99px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--b);outline-offset:2px}
-main{max-width:980px;margin:auto;padding:10px 20px 64px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-top:16px}
-.hero-wrap{display:grid;grid-template-columns:1.35fr .85fr;gap:20px;align-items:center;padding:24px 6px 8px}
+main{max-width:980px;margin:auto;padding:12px 20px 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-top:16px;box-shadow:0 10px 30px rgba(15,20,45,.04)}
+
+/* Aesthetic Hero */
+.hero-wrap{display:grid;grid-template-columns:1.35fr .85fr;gap:22px;align-items:center;padding:24px 4px 10px}
 @media(max-width:760px){.hero-wrap{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(1.85rem,5.4vw,3.1rem);line-height:1.1;font-weight:800;max-width:15ch}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.82rem;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:99px;margin-bottom:14px}
+.hero h1{font-size:clamp(1.9rem,5.4vw,3.15rem);line-height:1.08;font-weight:800;max-width:15ch;letter-spacing:-.02em}
 .hero h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{color:var(--mut);max-width:52ch;margin-top:12px}
+.perks{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.perk{font-size:.82rem;color:var(--mut);background:var(--card);border:1px solid var(--line);padding:6px 11px;border-radius:10px}
 
-/* Cute anime-inspired graphic & subtle motion */
 .art-box{
-  position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;
-  padding:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  overflow:hidden
+  position:relative;background:linear-gradient(160deg,var(--card),var(--bg));border:1px solid var(--line);border-radius:24px;
+  padding:20px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;box-shadow:0 14px 34px rgba(91,75,255,.08)
 }
 .sparkle{position:absolute;font-size:1rem;animation:twinkle 2.8s ease-in-out infinite;opacity:.85}
 .sparkle.s1{top:14px;left:18px;animation-delay:0s}
@@ -67,7 +79,7 @@ main{max-width:980px;margin:auto;padding:10px 20px 64px}
 .bot-float{animation:floaty 3.2s ease-in-out infinite;transform-origin:center}
 .eye-blink{animation:blink 4.2s infinite;transform-origin:center}
 .wave-arm{animation:wave 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:left center}
-.pill-badge{margin-top:6px;font-size:.82rem;color:var(--mut);background:var(--bg);border:1px solid var(--line);padding:4px 12px;border-radius:99px}
+.pill-badge{margin-top:8px;font-size:.82rem;color:var(--mut);background:var(--bg);border:1px solid var(--line);padding:5px 12px;border-radius:99px}
 
 @keyframes floaty{0%,100%{transform:translateY(0px)}50%{transform:translateY(-7px)}}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
@@ -78,9 +90,9 @@ main{max-width:980px;margin:auto;padding:10px 20px 64px}
   *{transition:none!important}
 }
 
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.big{cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .16s,border-color .16s}
-.big:hover{transform:translateY(-3px);border-color:var(--a)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:8px}
+.big{cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .18s,border-color .18s,box-shadow .18s}
+.big:hover{transform:translateY(-4px);border-color:var(--a);box-shadow:0 16px 32px rgba(91,75,255,.12)}
 .big .ic{font-size:2rem;display:inline-block;animation:floaty 3.6s ease-in-out infinite}.big h3{margin:8px 0 4px}.big p{color:var(--mut)}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin-top:12px}
 .mode{display:flex;align-items:center;gap:10px;padding:12px;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;background:var(--bg);font-size:.93rem}
@@ -90,17 +102,27 @@ main{max-width:980px;margin:auto;padding:10px 20px 64px}
 .banner.ok{border-color:rgba(0,184,156,.45);background:rgba(0,184,156,.1)}
 .banner.warn{border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.1)}
 .banner.err{border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.1)}
-.btn{background:linear-gradient(90deg,var(--a),#7a63ff);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:600 1rem Sora,sans-serif;cursor:pointer}
+.btn{background:linear-gradient(90deg,var(--a),var(--b));color:#fff;border:0;border-radius:12px;padding:11px 18px;font:600 .95rem Sora,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:transform .12s,opacity .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
 .btn.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:disabled{opacity:.45;cursor:not-allowed}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
 .drop{border:2px dashed var(--line);border-radius:var(--r);padding:28px 18px;text-align:center;color:var(--mut);transition:.15s;margin-top:14px}
 .drop.over{border-color:var(--a);background:var(--bg)}
 input[type=text],input[type=password],input[type=number],select{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
 ul{list-style:none;padding:0;margin-top:10px}
-li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 li span{flex:1;word-break:break-all}li small{color:var(--mut)}
 li button.del{background:none;border:0;color:var(--mut);cursor:pointer;font-size:1.1rem}
+
+/* Receiver batch bar & circular progress ring */
+.recv-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.ring-wrap{display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:var(--ink)}
+.ring-svg{width:34px;height:34px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--line);stroke-width:3.5}
+.ring-fg{fill:none;stroke:url(#ringGrad);stroke-width:3.5;stroke-linecap:round;transition:stroke-dashoffset .12s linear}
+.done-tag{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:99px;font-size:.82rem;font-weight:600;background:rgba(0,184,156,.14);color:var(--b);border:1px solid rgba(0,184,156,.35)}
+
 .code{font:800 clamp(2.1rem,8vw,3.4rem) Sora,sans-serif;letter-spacing:.14em;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 #qr{background:#fff;padding:12px;border-radius:14px;width:fit-content}
 .share{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
@@ -115,6 +137,15 @@ li button.del{background:none;border:0;color:var(--mut);cursor:pointer;font-size
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5b4bff"/>
+      <stop offset="100%" stop-color="#00b89c"/>
+    </linearGradient>
+  </defs>
+</svg>
+
 <header>
   <div class="logo">
     <svg width="26" height="26" viewBox="0 0 32 32" class="bot-float" aria-hidden="true">
@@ -143,8 +174,14 @@ li button.del{background:none;border:0;color:var(--mut);cursor:pointer;font-size
 <section id="home">
   <div class="hero-wrap">
     <div class="hero">
+      <div class="eyebrow">⚡ Direct Browser P2P • No Server File Storage</div>
       <h1>Send any file, <span>straight</span> to another device.</h1>
-      <p>Pick a file or snap a photo, share the 6-letter code or QR, and receive it directly into your browser downloads. No upload wait, nothing stored on a server.</p>
+      <p>Pick a file or snap a photo, share the 6-letter code or QR, and download straight to your device with zero server upload wait or quality loss.</p>
+      <div class="perks">
+        <span class="perk">🔒 Direct WebRTC Channel</span>
+        <span class="perk">📦 Lossless Chunks</span>
+        <span class="perk">🎨 Light • Dark • Night</span>
+      </div>
     </div>
     <div class="art-box" aria-hidden="true">
       <span class="sparkle s1">✦</span>
@@ -178,7 +215,7 @@ li button.del{background:none;border:0;color:var(--mut);cursor:pointer;font-size
 
   <div class="grid">
     <button class="card big" data-go="send"><div class="ic">📤</div><h3>Send files</h3><p>Choose a transfer mode, set max GB limit, add files, and generate a code or QR.</p></button>
-    <button class="card big" data-go="recv"><div class="ic">📥</div><h3>Receive files</h3><p>Enter the code or scan the QR to download straight to Downloads.</p></button>
+    <button class="card big" data-go="recv"><div class="ic">📥</div><h3>Receive files</h3><p>Enter the code or scan the QR to download one or all files straight to Downloads.</p></button>
   </div>
 </section>
 
@@ -260,6 +297,12 @@ li button.del{background:none;border:0;color:var(--mut);cursor:pointer;font-size
     <div id="reader" hidden></div>
     <p id="rstat" style="margin-top:12px;font-weight:600"></p>
     <div class="banner warn" id="rwarn" hidden></div>
+
+    <div class="recv-bar" id="recvBar" hidden>
+      <div><b id="fileCountTxt">Total Files: 0</b> <small class="mut" id="totalSizeTxt"></small></div>
+      <button class="btn" id="dlAllBtn">⬇️ Download All</button>
+    </div>
+
     <ul id="rlist"></ul>
     <div class="prog" id="rp" hidden style="margin-top:14px">
       <span>0%</span>
@@ -285,19 +328,30 @@ li button.del{background:none;border:0;color:var(--mut);cursor:pointer;font-size
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
 <script>
 const $=s=>document.querySelector(s);
-const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const fmtSize=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':n<1073741824?(n/1048576).toFixed(1)+' MB':(n/1073741824).toFixed(2)+' GB';
 const fmtTime=s=>s<60?Math.ceil(s)+'s':Math.floor(s/60)+'m '+Math.ceil(s%60)+'s';
 const isMobile=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),3200)}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>e.classList.remove('on'),3200)}
 function beep(){try{const c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.12;o.start();setTimeout(()=>{o.stop();c.close()},220)}catch(e){}}
 function notifyUser(title,body){
   beep();toast(title+': '+body);
   if('Notification' in window && Notification.permission==='granted'){try{new Notification(title,{body})}catch(e){}}
 }
 function askNotify(){if('Notification' in window && Notification.permission==='default'){Notification.requestPermission().catch(()=>{})}}
+
+/* ---------- reload / unload guard during active transfer ---------- */
+let isSendingActive=false;
+let isReceivingActive=false;
+function hasActiveTransfer(){return isSendingActive||isReceivingActive}
+window.addEventListener('beforeunload',e=>{
+  if(!hasActiveTransfer())return;
+  e.preventDefault();
+  e.returnValue='A file transfer or download is in progress. Reloading will cancel it.';
+  return e.returnValue;
+});
 
 /* ---------- theme switcher (Light / Dark / Night) ---------- */
 function applyTheme(mode){
@@ -319,6 +373,10 @@ document.querySelectorAll('.theme-btn').forEach(b=>b.onclick=()=>applyTheme(b.da
 /* ---------- navigation ---------- */
 const pages=['home','send','recv','hist'];
 function go(p){
+  if(hasActiveTransfer()&&p!=='send'&&p!=='recv'){
+    const ok=confirm('A transfer is currently active. Switching away may interrupt it. Continue?');
+    if(!ok)return;
+  }
   pages.forEach(x=>$('#'+x).hidden=x!==p);
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
   if(p==='hist')renderHist();
@@ -415,6 +473,7 @@ function showShare(mins){
 }
 function setStat(t){$('#stat').textContent=t}
 function stopShare(msg){
+  isSendingActive=false;
   clearInterval(cdTimer);if(peer){peer.destroy();peer=null}
   $('#live').hidden=true;$('#setup').hidden=false;renderFiles();$('#sp').hidden=true;$('#sendDone').hidden=true;
   if(msg)toast(msg);
@@ -434,6 +493,7 @@ function onConn(c){
     }
     if(m.t==='get')await sendFile(c,m.i);
     if(m.t==='ack_done'){
+      isSendingActive=false;
       $('#sendDone').hidden=false;
       setStat('Completed on receiver device: '+m.name);
       notifyUser('ShareVault: Transfer complete', m.name+' downloaded on receiver.');
@@ -443,6 +503,7 @@ function onConn(c){
 }
 async function sendFile(c,i){
   const f=files[i];if(!f)return;
+  isSendingActive=true;
   $('#sendDone').hidden=true;
   setStat('Sending to receiver: '+f.name);
   c.send(JSON.stringify({t:'start',name:f.name,size:f.size}));
@@ -452,28 +513,38 @@ async function sendFile(c,i){
   const CH=isPhoneMode?32768:65536;
   const MAX_BUF=isPhoneMode?2097152:8388608;
   const t0=performance.now();
-  for(let o=0;o<f.size;o+=BIG){
-    const buf=await f.slice(o,o+BIG).arrayBuffer();
-    for(let p=0;p<buf.byteLength;p+=CH){
-      while(dc.bufferedAmount>MAX_BUF||c.bufferSize>128)await sleep(5);
-      c.send(buf.slice(p,p+CH));
+  try{
+    for(let o=0;o<f.size;o+=BIG){
+      const buf=await f.slice(o,o+BIG).arrayBuffer();
+      for(let p=0;p<buf.byteLength;p+=CH){
+        while(dc.bufferedAmount>MAX_BUF||c.bufferSize>128)await sleep(5);
+        c.send(buf.slice(p,p+CH));
+      }
+      prog('#sp',Math.min(o+BIG,f.size),f.size,t0,'Receiver progress');
     }
-    prog('#sp',Math.min(o+BIG,f.size),f.size,t0,'Receiver progress');
+    c.send(JSON.stringify({t:'end'}));
+    addHist('Sent',f.name,f.size);
+    setStat('Finalizing download on receiver…');
+  }finally{
+    isSendingActive=false;
   }
-  c.send(JSON.stringify({t:'end'}));
-  addHist('Sent',f.name,f.size);
-  setStat('Finalizing download on receiver…');
 }
 
-/* ---------- RECEIVE (direct browser download) ---------- */
+/* ---------- RECEIVE (circular progress ring + batch download) ---------- */
+const CIRC=2*Math.PI*14; // radius 14 -> ~87.96
 let rpeer=null,rc=null,rmeta=[],rlimit=10*1073741824,chunks=[],rcv=0,rt0=0,cur=null,scanner=null;
+let fileState=[]; // 'idle' | 'downloading' | 'done'
+let filePct=[];
+let activeQueueResolve=null;
+let batchRunning=false;
+
 const rstat=t=>$('#rstat').textContent=t;
 function extract(raw){return raw.trim().replace(/^.*#r=/,'').toUpperCase().replace(/[^A-Z0-9]/g,'')}
 function connectCode(raw){
   askNotify();
   const cd=extract(raw);
   if(cd.length!==6)return toast('Code should have 6 characters');
-  $('#rcode').value=cd;$('#recvDone').hidden=true;$('#rwarn').hidden=true;
+  $('#rcode').value=cd;$('#recvDone').hidden=true;$('#rwarn').hidden=true;$('#recvBar').hidden=true;
   rstat('Connecting to sender…');
   if(rpeer)rpeer.destroy();
   rpeer=new Peer();
@@ -481,58 +552,142 @@ function connectCode(raw){
     rc=rpeer.connect('sv-'+cd,{serialization:'raw',reliable:true});
     rc.on('open',()=>rc.send(JSON.stringify({t:'hello',pin:$('#rpin').value.trim()})));
     rc.on('data',onData);
-    rc.on('close',()=>rstat('Connection closed'));
+    rc.on('close',()=>{isReceivingActive=false;rstat('Connection closed')});
   });
-  rpeer.on('error',e=>{rstat('');toast(e.type==='peer-unavailable'?'Code not found or expired':'Error: '+e.type)});
+  rpeer.on('error',e=>{isReceivingActive=false;rstat('');toast(e.type==='peer-unavailable'?'Code not found or expired':'Error: '+e.type)});
 }
 $('#go').onclick=()=>connectCode($('#rcode').value);
 $('#rcode').addEventListener('keydown',e=>{if(e.key==='Enter')connectCode(e.target.value)});
+
+function updateRowVisual(i){
+  const st=fileState[i]||'idle';
+  const pct=filePct[i]||0;
+  const slot=$('#rslot-'+i);
+  if(!slot)return;
+  if(st==='done'){
+    slot.innerHTML=`<span class="done-tag">✓ Completed</span><button class="btn alt" style="padding:7px 12px;font-size:.82rem" onclick="getFile(${i})">↓</button>`;
+  }else if(st==='downloading'){
+    const offset=CIRC-(pct/100)*CIRC;
+    slot.innerHTML=`<span class="ring-wrap"><svg class="ring-svg" viewBox="0 0 36 36"><circle class="ring-bg" cx="18" cy="18" r="14"/><circle class="ring-fg" cx="18" cy="18" r="14" stroke-dasharray="${CIRC.toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"/></svg><span>${Math.round(pct)}%</span></span>`;
+  }else{
+    slot.innerHTML=`<button class="btn" style="padding:8px 14px" onclick="getFile(${i})" aria-label="Download ${esc(rmeta[i].name)}">↓ Download</button>`;
+  }
+}
+
 function renderRecv(){
-  rstat('Connected. Limit set: '+fmtSize(rlimit)+'. Choose a file to download.');
-  $('#rlist').innerHTML=rmeta.map((f,i)=>`<li><span>📄 ${esc(f.name)}</span><small>${fmtSize(f.size)}</small><button class="btn" style="padding:8px 14px" onclick="getFile(${i})">Download</button></li>`).join('');
+  const totalBytes=rmeta.reduce((a,f)=>a+(f.size||0),0);
+  $('#fileCountTxt').textContent=`Total Files: ${rmeta.length}`;
+  $('#totalSizeTxt').textContent=`(${fmtSize(totalBytes)})`;
+  $('#recvBar').hidden=rmeta.length===0;
+  $('#dlAllBtn').disabled=rmeta.length===0||batchRunning;
+  rstat(`Connected. Limit set: ${fmtSize(rlimit)}. ${rmeta.length} file(s) ready.`);
+  $('#rlist').innerHTML=rmeta.map((f,i)=>`<li><span>📄 ${esc(f.name)}</span><small>${fmtSize(f.size)}</small><div id="rslot-${i}"></div></li>`).join('');
+  rmeta.forEach((_,i)=>updateRowVisual(i));
 }
-function getFile(i){
-  cur=rmeta[i];if(!cur)return;
-  chunks=[];rcv=0;$('#recvDone').hidden=true;
-  const wbox=$('#rwarn');wbox.hidden=true;
-  if(cur.size>rlimit){
-    wbox.className='banner err';
-    wbox.innerHTML=`❌ File size (<b>${fmtSize(cur.size)}</b>) exceeds sender's set limit (<b>${fmtSize(rlimit)}</b>).`;
-    wbox.hidden=false;
-    return;
-  }
-  if(cur.size>1e9){
-    wbox.className='banner warn';
-    wbox.innerHTML=`⚠️ Large file (<b>${fmtSize(cur.size)}</b>). Keep this browser tab open until download finishes.`;
-    wbox.hidden=false;
-  }
-  rstat('Starting download: '+cur.name);
-  rc.send(JSON.stringify({t:'get',i}));
+
+function requestSingleFile(i){
+  return new Promise(resolve=>{
+    cur=rmeta[i];
+    if(!cur||!rc||!rc.open)return resolve(false);
+    if(cur.size>rlimit){
+      const wbox=$('#rwarn');
+      wbox.className='banner err';
+      wbox.innerHTML=`❌ File size (<b>${fmtSize(cur.size)}</b>) exceeds sender's set limit (<b>${fmtSize(rlimit)}</b>).`;
+      wbox.hidden=false;
+      return resolve(false);
+    }
+    if(cur.size>1e9){
+      const wbox=$('#rwarn');
+      wbox.className='banner warn';
+      wbox.innerHTML=`⚠️ Large file (<b>${fmtSize(cur.size)}</b>). Keep this browser tab open until download finishes.`;
+      wbox.hidden=false;
+    }
+    chunks=[];rcv=0;rt0=performance.now();
+    fileState[i]='downloading';
+    filePct[i]=0;
+    isReceivingActive=true;
+    updateRowVisual(i);
+    rstat('Downloading: '+cur.name);
+    activeQueueResolve={index:i,resolve};
+    rc.send(JSON.stringify({t:'get',i}));
+  });
 }
+
+async function getFile(i){
+  if(isReceivingActive||batchRunning)return toast('A download is already in progress');
+  await requestSingleFile(i);
+}
+
+$('#dlAllBtn').onclick=async()=>{
+  if(!rmeta.length||batchRunning||isReceivingActive)return;
+  batchRunning=true;
+  $('#dlAllBtn').disabled=true;
+  $('#recvDone').hidden=true;
+  for(let i=0;i<rmeta.length;i++){
+    if(fileState[i]==='done')continue;
+    await requestSingleFile(i);
+    await sleep(350);
+  }
+  batchRunning=false;
+  $('#dlAllBtn').disabled=false;
+  if(fileState.length && fileState.every(s=>s==='done')){
+    $('#recvDone').hidden=false;
+    notifyUser('ShareVault: All files downloaded', `${rmeta.length} file(s) saved to Downloads.`);
+  }
+};
+
 function onData(d){
   if(typeof d==='string'){
     const m=JSON.parse(d);
-    if(m.t==='deny')return toast('Wrong PIN');
-    if(m.t==='meta'){rmeta=m.files;if(m.limitBytes)rlimit=m.limitBytes;renderRecv()}
-    if(m.t==='start'){chunks=[];rcv=0;rt0=performance.now();rstat('Downloading: '+cur.name)}
+    if(m.t==='deny'){isReceivingActive=false;return toast('Wrong PIN')}
+    if(m.t==='meta'){
+      rmeta=m.files||[];
+      fileState=rmeta.map(()=>'idle');
+      filePct=rmeta.map(()=>0);
+      if(m.limitBytes)rlimit=m.limitBytes;
+      renderRecv();
+    }
+    if(m.t==='start'){
+      chunks=[];rcv=0;rt0=performance.now();
+      const idx=activeQueueResolve?activeQueueResolve.index:rmeta.findIndex(x=>x.name===m.name);
+      if(idx>=0){fileState[idx]='downloading';filePct[idx]=0;updateRowVisual(idx)}
+      rstat('Downloading: '+(cur?cur.name:m.name));
+    }
     if(m.t==='end'){
       const blob=new Blob(chunks);chunks=[];
       const url=URL.createObjectURL(blob);
-      const a=document.createElement('a');a.href=url;a.download=cur.name;
+      const fname=(cur&&cur.name)||'download';
+      const fsize=(cur&&cur.size)||blob.size;
+      const a=document.createElement('a');a.href=url;a.download=fname;
       document.body.appendChild(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),30000);
-      addHist('Received',cur.name,cur.size);
-      rstat('Saved '+cur.name);
-      $('#recvDone').hidden=false;
-      if(rc)rc.send(JSON.stringify({t:'ack_done',name:cur.name}));
-      notifyUser('ShareVault: Download complete', cur.name+' saved.');
+      addHist('Received',fname,fsize);
+
+      const idx=activeQueueResolve?activeQueueResolve.index:rmeta.findIndex(x=>x.name===fname);
+      if(idx>=0){fileState[idx]='done';filePct[idx]=100;updateRowVisual(idx)}
+
+      isReceivingActive=false;
+      rstat('Completed: '+fname);
+      if(!batchRunning)$('#recvDone').hidden=false;
+      if(rc)rc.send(JSON.stringify({t:'ack_done',name:fname}));
+      if(!batchRunning)notifyUser('ShareVault: Download complete', fname+' saved.');
+
+      if(activeQueueResolve){
+        const res=activeQueueResolve.resolve;
+        activeQueueResolve=null;
+        res(true);
+      }
     }
     return;
   }
   const u=d instanceof ArrayBuffer?new Uint8Array(d):d;
   chunks.push(u);
   rcv+=u.byteLength;
-  prog('#rp',rcv,cur.size,rt0,'Your progress');
+  const total=(cur&&cur.size)||rcv;
+  const pct=total?Math.min(100,(rcv/total)*100):100;
+  const idx=activeQueueResolve?activeQueueResolve.index:-1;
+  if(idx>=0){filePct[idx]=pct;updateRowVisual(idx)}
+  prog('#rp',rcv,total,rt0,'Your progress');
 }
 
 /* ---------- QR scanner ---------- */
